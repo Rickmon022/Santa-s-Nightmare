@@ -8,15 +8,16 @@
 
 config_version=5
 
-[autoload]
-FloorLink="*res://scripts/mansion/floor_link.gd"
-
 [application]
 
 config/name="Santa's Nightmare"
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
+
+[autoload]
+
+FloorLink="*res://scripts/mansion/floor_link.gd"
 
 [display]
 
@@ -48,7 +49,7 @@ left={
 "location": 0,
 "echo": false,
 "script": null
-), null, Object(InputEventKey,
+), Object(InputEventKey,
 "resource_local_to_scene": false,
 "resource_name": "",
 "device": -1,

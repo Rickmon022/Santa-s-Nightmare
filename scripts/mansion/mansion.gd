@@ -11,6 +11,8 @@ func _ready() -> void:
 	var spawn: Vector2 = $Spawn.position
 	if ResourceLoader.exists(PLAYER_SCENE):
 		player = load(PLAYER_SCENE).instantiate()
+		if player.get_script() == null and ResourceLoader.exists("res://scripts/player.gd"):
+			player.set_script(load("res://scripts/player.gd"))
 	else:
 		player = _fallback_player()
 	player.position = spawn

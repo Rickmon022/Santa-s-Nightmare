@@ -23,6 +23,8 @@ func _ready() -> void:
 	RenderingServer.set_default_clear_color(Color(0.02, 0.015, 0.02))
 	if ResourceLoader.exists(PLAYER_SCENE):
 		player = load(PLAYER_SCENE).instantiate()
+		if player.get_script() == null and ResourceLoader.exists("res://scripts/player.gd"):
+			player.set_script(load("res://scripts/player.gd"))
 	else:
 		player = _fallback_player()
 	player.position = $Spawn.position

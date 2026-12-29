@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 const SPEED = 90.0
-const SPRINT_SPEED = 120.0
+const SPRINT_SPEED = 130.0
 
 var last_dir: Vector2 = Vector2.DOWN
 var is_sprinting: bool = false

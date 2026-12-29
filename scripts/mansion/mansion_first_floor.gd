@@ -4,6 +4,14 @@ extends Node2D
 signal stairs_used
 
 const PLAYER_SCENE := "res://scenes/player.tscn"
+const SANTA_SCENE := preload("res://scenes/santa.tscn")
+
+const SANTA_SPAWNS := [
+	Vector2(56, 22) * 16,
+	Vector2(30, 40) * 16,
+	Vector2(65, 50) * 16
+]
+
 const WALK_SPEED := 90.0
 const SPRINT_SPEED := 130.0
 const STAMINA_MAX := 4.0      # seconds of sprint
@@ -11,7 +19,7 @@ const STAMINA_REGEN := 0.6    # seconds regained per second
 const SAFE_RECT := Rect2(45 * 16, 67 * 16, 24 * 16, 15 * 16)
 
 var player: CharacterBody2D
-var santa: CharacterBody2D
+var santas: Array[CharacterBody2D] = []
 var hidden_in: Marker2D
 var stamina := STAMINA_MAX
 var _time := 0.0
@@ -37,10 +45,12 @@ func _ready() -> void:
 	for area: Area2D in $Interactions.get_children():
 		area.body_entered.connect(func(body): if body == player: _near.append(area))
 		area.body_exited.connect(func(body): if body == player: _near.erase(area))
-	santa = preload("res://scripts/mansion/santa.gd").new()
-	santa.floor_scene = self
-	santa.position = Vector2(56, 22) * 16
-	$World.add_child(santa)
+	for spawn_pos in SANTA_SPAWNS:
+		var santa = SANTA_SCENE.instantiate()
+		santa.floor_scene = self
+		santa.position = spawn_pos
+		$World.add_child(santa)
+		santas.append(santa)
 
 
 func _fallback_player() -> CharacterBody2D:
@@ -76,7 +86,10 @@ func caught() -> void:
 	_leave_hiding()
 	player.position = $Spawn.position
 	stamina = STAMINA_MAX
-	santa.reset()
+
+	for santa in santas:
+		santa.reset()
+
 	say("He found you.")
 
 
@@ -94,7 +107,8 @@ func _interact() -> void:
 		return
 	for spot: Marker2D in $HideSpots.get_children():
 		if player.position.distance_to(spot.position) < 22.0:
-			santa.player_hid(spot)
+			for santa in santas:
+				santa.player_hid(spot)
 			hidden_in = spot
 			player.visible = false
 			player.process_mode = Node.PROCESS_MODE_DISABLED

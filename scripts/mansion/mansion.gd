@@ -2,9 +2,20 @@ extends Node2D
 signal stairs_used
 
 const PLAYER_SCENE := "res://scenes/player.tscn"
-var player: Node2D
+var player: CharacterBody2D
 var _prompt := ""
 var _time := 0.0
+var _message_left := 0.0
+
+const SANTA_SCENE := preload("res://scenes/santa.tscn")
+
+const SANTA_SPAWNS := [
+	Vector2(27, 15) * 16,
+	Vector2(50, 27) * 16
+]
+
+var santas: Array[CharacterBody2D] = []
+var hidden_in: Marker2D = null
 
 func _ready() -> void:
 	RenderingServer.set_default_clear_color(Color(0.02, 0.015, 0.02))
@@ -27,6 +38,27 @@ func _ready() -> void:
 	for a: Area2D in $Interactions.get_children():
 		a.body_entered.connect(_on_enter.bind(a))
 		a.body_exited.connect(_on_exit)
+	for i in range(SANTA_SPAWNS.size()):
+		var santa = SANTA_SCENE.instantiate()
+		santa.name = "Santa" + str(i + 1)
+		santa.floor_scene = self
+		santa.position = SANTA_SPAWNS[i]
+
+		$World.add_child(santa)
+		santas.append(santa)
+	
+func is_player_safe() -> bool:
+	return false
+	
+func caught() -> void:
+	player.position = $Spawn.position
+	player.velocity = Vector2.ZERO
+
+	for santa in santas:
+		santa.reset()
+
+	$UI/Prompt.text = "He found you."
+	_message_left = 3.0
 
 func _fallback_player() -> CharacterBody2D:
 	var p := CharacterBody2D.new()
@@ -66,5 +98,14 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _process(delta: float) -> void:
 	_time += delta
+
+	if _message_left > 0.0:
+		_message_left -= delta
+
+		if _message_left <= 0.0:
+			$UI/Prompt.text = "[E]" if _prompt != "" else ""
+
 	for l: PointLight2D in get_tree().get_nodes_in_group("flicker"):
-		l.energy = float(l.get_meta("base")) + sin(_time * 11.0 + l.position.x) * 0.06 + sin(_time * 23.0) * 0.04
+		l.energy = float(l.get_meta("base")) \
+			+ sin(_time * 11.0 + l.position.x) * 0.06 \
+			+ sin(_time * 23.0) * 0.04

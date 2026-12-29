@@ -1852,7 +1852,7 @@ position = Vector2(520, 704)
 
 [node name="Stairs" type="Area2D" parent="Interactions" unique_id=1141877710]
 position = Vector2(520, 556.8)
-metadata/text = "The staircase creaks. (First floor not built yet.)"
+metadata/text = "You head upstairs."
 
 [node name="Shape" type="CollisionShape2D" parent="Interactions/Stairs" unique_id=668015833]
 shape = SubResource("RectangleShape2D_tvwba")

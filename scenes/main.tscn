@@ -1,4 +1,4 @@
-﻿[gd_scene format=3 uid="uid://bmyu00dbhnlts"]
+[gd_scene format=3 uid="uid://bmyu00dbhnlts"]
 
 [ext_resource type="PackedScene" path="res://scenes/mansion/mansion_ground_floor.tscn" id="1_mansion_gf"]
 

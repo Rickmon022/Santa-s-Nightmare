@@ -80,12 +80,18 @@ func player_hid(spot: Marker2D) -> void:
 func _start_check(chance: float) -> bool:
 	if randf() > chance:
 		return false
+	var nearest: Marker2D = null
+	var nearest_distance := 170.0
 	for spot: Marker2D in floor_scene.get_node("HideSpots").get_children():
-		if position.distance_to(spot.position) < 170.0:
-			state = State.CHECK
-			check_spot = spot
-			return true
-	return false
+		var distance := position.distance_to(spot.position)
+		if distance < nearest_distance:
+			nearest = spot
+			nearest_distance = distance
+	if nearest == null:
+		return false
+	state = State.CHECK
+	check_spot = nearest
+	return true
 
 
 func _target(delta: float) -> Vector2:

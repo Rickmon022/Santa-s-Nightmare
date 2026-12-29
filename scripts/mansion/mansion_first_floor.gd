@@ -1,0 +1,137 @@
+extends Node2D
+## First floor controller: player, sprint, hiding, secrets, stairs, Santa.
+
+signal stairs_used
+
+const PLAYER_SCENE := "res://scenes/player.tscn"
+const WALK_SPEED := 90.0
+const SPRINT_SPEED := 130.0
+const STAMINA_MAX := 4.0      # seconds of sprint
+const STAMINA_REGEN := 0.6    # seconds regained per second
+const SAFE_RECT := Rect2(45 * 16, 67 * 16, 24 * 16, 15 * 16)
+
+var player: CharacterBody2D
+var santa: CharacterBody2D
+var hidden_in: Marker2D
+var stamina := STAMINA_MAX
+var _time := 0.0
+var _message_left := 0.0
+var _near: Array[Area2D] = []
+
+
+func _ready() -> void:
+	RenderingServer.set_default_clear_color(Color(0.02, 0.015, 0.02))
+	if ResourceLoader.exists(PLAYER_SCENE):
+		player = load(PLAYER_SCENE).instantiate()
+	else:
+		player = _fallback_player()
+	player.position = $Spawn.position
+	$World.add_child(player)
+	if player.find_children("*", "Camera2D", true, false).is_empty():
+		var camera := Camera2D.new()
+		camera.zoom = Vector2(3, 3)
+		player.add_child(camera)
+		camera.make_current()
+	for area: Area2D in $Interactions.get_children():
+		area.body_entered.connect(func(body): if body == player: _near.append(area))
+		area.body_exited.connect(func(body): if body == player: _near.erase(area))
+	santa = preload("res://scripts/mansion/santa.gd").new()
+	santa.floor_scene = self
+	santa.position = Vector2(56, 22) * 16
+	$World.add_child(santa)
+
+
+func _fallback_player() -> CharacterBody2D:
+	var body := CharacterBody2D.new()
+	body.set_script(load("res://scripts/mansion/fallback_player.gd"))
+	var sprite := Sprite2D.new()
+	sprite.name = "Sprite2D"
+	sprite.texture = load("res://assets/mansion_gf/walk.png")
+	sprite.hframes = 5
+	sprite.vframes = 4
+	sprite.offset = Vector2(0, -12)
+	body.add_child(sprite)
+	var collision := CollisionShape2D.new()
+	var shape := RectangleShape2D.new()
+	shape.size = Vector2(12, 8)
+	collision.shape = shape
+	collision.position = Vector2(0, -2)
+	body.add_child(collision)
+	return body
+
+
+func is_player_safe() -> bool:
+	return SAFE_RECT.has_point(player.position)
+
+
+func say(text: String) -> void:
+	$UI/Prompt.text = text
+	_message_left = 3.0
+
+
+## Player caught: back to the landing, Santa back to his start.
+func caught() -> void:
+	_leave_hiding()
+	player.position = $Spawn.position
+	stamina = STAMINA_MAX
+	santa.reset()
+	say("He found you.")
+
+
+func _leave_hiding() -> void:
+	if hidden_in == null:
+		return
+	hidden_in = null
+	player.visible = true
+	player.process_mode = Node.PROCESS_MODE_INHERIT
+
+
+func _interact() -> void:
+	if hidden_in != null:
+		_leave_hiding()
+		return
+	for spot: Marker2D in $HideSpots.get_children():
+		if player.position.distance_to(spot.position) < 22.0:
+			santa.player_hid(spot)
+			hidden_in = spot
+			player.visible = false
+			player.process_mode = Node.PROCESS_MODE_DISABLED
+			return
+	for secret: StaticBody2D in $World/Secrets.get_children():
+		var shape: CollisionShape2D = secret.get_node("Shape")
+		var centre := secret.position + shape.position
+		if not shape.disabled and player.position.distance_to(centre) < 32.0:
+			shape.set_deferred("disabled", true)
+			secret.visible = false
+			say(secret.get_meta("text"))
+			return
+	if not _near.is_empty():
+		say(_near[0].get_meta("text"))
+		if _near[0].name == &"Stairs":
+			stairs_used.emit()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_E:
+		_interact()
+
+
+## Drives the player's speed property; works with any player that exposes "speed".
+func _physics_process(delta: float) -> void:
+	var sprinting := Input.is_physical_key_pressed(KEY_SHIFT) and stamina > 0.0 \
+		and player.velocity.length() > 1.0
+	stamina = clampf(stamina + (-delta if sprinting else delta * STAMINA_REGEN), 0.0, STAMINA_MAX)
+	if "speed" in player:
+		player.speed = SPRINT_SPEED if sprinting else WALK_SPEED
+
+
+func _process(delta: float) -> void:
+	_time += delta
+	_message_left -= delta
+	if _message_left <= 0.0:
+		var hint := "[E]" if not _near.is_empty() or hidden_in != null else ""
+		$UI/Prompt.text = hint
+	for light: PointLight2D in $Lights.get_children():
+		if light.is_in_group("flicker"):
+			light.energy = float(light.get_meta("base")) \
+				+ sin(_time * 11.0 + light.position.x) * 0.1 + sin(_time * 23.0) * 0.07

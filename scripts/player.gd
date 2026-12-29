@@ -1,34 +1,50 @@
 extends CharacterBody2D
 
-var speed := 90.0
+const SPEED = 90.0
+const SPRINT_SPEED = 120.0
+
 var last_dir: Vector2 = Vector2.DOWN
+var is_sprinting: bool = false
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 
+
 func _physics_process(_delta: float) -> void:
-    process_movements()
-    move_and_slide()
+	process_movements()
+	move_and_slide()
+
 
 func process_movements() -> void:
-    var direction := Input.get_vector("left", "right", "up", "down")
-    velocity = direction * speed
+	var direction := Input.get_vector("left", "right", "up", "down")
 
-    if direction != Vector2.ZERO:
-        last_dir = direction
+	is_sprinting = Input.is_action_pressed("sprint")
 
-    process_animation(last_dir)
+	var current_speed = SPRINT_SPEED if is_sprinting else SPEED
+
+	velocity = direction * current_speed
+
+	if direction != Vector2.ZERO:
+		last_dir = direction
+
+	process_animation(last_dir)
+
 
 func process_animation(direction: Vector2) -> void:
-    if velocity != Vector2.ZERO:
-        play_animation("run", direction)
-    else:
-        play_animation("idle", direction)
+	if velocity == Vector2.ZERO:
+		play_animation("idle", direction)
+	elif is_sprinting:
+		play_animation("sprint", direction)
+	else:
+		play_animation("run", direction)
+
 
 func play_animation(prefix: String, dir: Vector2) -> void:
-    if dir.x != 0:
-        animated_sprite_2d.flip_h = dir.x < 0
-        animated_sprite_2d.play(prefix + "_right")
-    elif dir.y < 0:
-        animated_sprite_2d.play(prefix + "_up")
-    elif dir.y > 0:
-        animated_sprite_2d.play(prefix + "_down")
+	if dir.x != 0:
+		animated_sprite_2d.flip_h = dir.x < 0
+		animated_sprite_2d.play(prefix + "_right")
+	elif dir.y < 0:
+		animated_sprite_2d.flip_h = false
+		animated_sprite_2d.play(prefix + "_up")
+	elif dir.y > 0:
+		animated_sprite_2d.flip_h = false
+		animated_sprite_2d.play(prefix + "_down")

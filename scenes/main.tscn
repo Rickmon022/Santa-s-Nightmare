@@ -1,11 +1,7 @@
-[gd_scene format=3 uid="uid://bmyu00dbhnlts"]
+﻿[gd_scene format=3 uid="uid://bmyu00dbhnlts"]
 
-[ext_resource type="PackedScene" uid="uid://b7csfivu17rch" path="res://scenes/player.tscn" id="1_o5qli"]
-[ext_resource type="Script" uid="uid://dtuteafqceoft" path="res://scripts/player.gd" id="2_0wfyh"]
+[ext_resource type="PackedScene" path="res://scenes/mansion/mansion_ground_floor.tscn" id="1_mansion_gf"]
 
-[node name="main" type="Node2D" unique_id=1697601736]
+[node name="main" type="Node2D"]
 
-[node name="player" parent="." unique_id=464294438 instance=ExtResource("1_o5qli")]
-position = Vector2(592, 319)
-scale = Vector2(4, 4)
-script = ExtResource("2_0wfyh")
+[node name="MansionGroundFloor" parent="." instance=ExtResource("1_mansion_gf")]

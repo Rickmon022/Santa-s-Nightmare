@@ -1,3 +1,9 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+# raw packs and backups
+assets/source_packs/
+*.bak
+project_pre_integrate_backup.godot
+scenes/main_backup.tscn

@@ -221,3 +221,7 @@ func _animate(_delta: float) -> void:
 			_sprite.play(prefix + "_up")
 		else:
 			_sprite.play(prefix + "_down")
+			
+
+func is_chasing() -> bool:
+	return state == State.CHASE

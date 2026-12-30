@@ -61,6 +61,7 @@ func _ready() -> void:
 	qte.completed.connect(_on_qte_completed)
 
 func start_qte(santa: CharacterBody2D) -> void:
+	
 	if qte_active:
 		return
 
@@ -71,6 +72,7 @@ func start_qte(santa: CharacterBody2D) -> void:
 	player.process_mode = Node.PROCESS_MODE_DISABLED
 
 	qte.start()
+	MusicManager.play_qte()
 
 
 func _on_qte_completed(success: bool) -> void:
@@ -89,6 +91,8 @@ func _on_qte_completed(success: bool) -> void:
 		grabbing_santa.stun(5.0)
 	else:
 		caught()
+	
+	MusicManager.play_ambience()
 
 	grabbing_santa = null
 
@@ -183,6 +187,7 @@ func _physics_process(delta: float) -> void:
 
 
 func _process(delta: float) -> void:
+	_update_music()
 	_time += delta
 	_message_left -= delta
 	if _message_left <= 0.0:
@@ -192,3 +197,18 @@ func _process(delta: float) -> void:
 		if light.is_in_group("flicker"):
 			light.energy = float(light.get_meta("base")) \
 				+ sin(_time * 11.0 + light.position.x) * 0.1 + sin(_time * 23.0) * 0.07
+
+
+func _update_music() -> void:
+	if qte_active:
+		MusicManager.play_qte()
+		return
+
+	for santa in santas:
+		if santa.is_chasing():
+			MusicManager.play_chase()
+			return
+
+	MusicManager.play_ambience()
+	
+	

@@ -18,6 +18,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 FloorLink="*res://scripts/mansion/floor_link.gd"
+MusicManager="*uid://uc8ts7dtwi6d"
 
 [display]
 

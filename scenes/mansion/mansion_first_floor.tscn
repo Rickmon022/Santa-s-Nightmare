@@ -1913,7 +1913,7 @@ texture = SubResource("AtlasTexture_frmnr")
 offset = Vector2(0, -33.5)
 
 [node name="stairs_r" type="Node2D" parent="World" unique_id=1760303465]
-position = Vector2(886.4, 1168)
+position = Vector2(838.4, 1168)
 
 [node name="Sprite" type="Sprite2D" parent="World/stairs_r" unique_id=1956239600]
 texture = SubResource("AtlasTexture_tqhmw")
@@ -1953,7 +1953,7 @@ texture = SubResource("AtlasTexture_dtn6v")
 offset = Vector2(0, -9)
 
 [node name="side_table" type="StaticBody2D" parent="World" unique_id=1554767180]
-position = Vector2(976, 1128)
+position = Vector2(912, 1128)
 
 [node name="Shape" type="CollisionShape2D" parent="World/side_table" unique_id=579865217]
 position = Vector2(0, -5)

@@ -75,7 +75,7 @@ func _santa_spawns() -> Array:
 
 ## Second staircase on the landing, leading to the top floor.
 func _add_stairs_up() -> void:
-	var offset := Vector2(8 * 16, 0)
+	var offset := Vector2(11 * 16, 0)
 	for node_name in ["stairs_l", "stairs_r"]:
 		var copy: Node2D = $World.get_node(node_name).duplicate()
 		copy.position += offset

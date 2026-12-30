@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://drcygc6venofb"]
+
+[ext_resource type="Script" uid="uid://c5lqs4o3qa0d8" path="res://scripts/qte.gd" id="1_xqhn1"]
+
+[node name="QTE" type="CanvasLayer" unique_id=420555784]
+layer = 10
+script = ExtResource("1_xqhn1")
+
+[node name="Panel" type="PanelContainer" parent="." unique_id=535953498]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=195871028]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Panel/VBoxContainer" unique_id=948280777]
+layout_mode = 2
+
+[node name="Keys" type="Label" parent="Panel/VBoxContainer" unique_id=1659485958]
+layout_mode = 2
+
+[node name="TimerBar" type="ProgressBar" parent="Panel/VBoxContainer" unique_id=354999958]
+layout_mode = 2

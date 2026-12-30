@@ -1,7 +1,7 @@
 extends CharacterBody2D
 ## Santa: patrol the loops, chase on sight, search the last seen spot, give up.
 
-enum State { PATROL, CHASE, SEARCH, CHECK }
+enum State { PATROL, CHASE, SEARCH, CHECK, STUNNED }
 
 const PATROL_SPEED := 40.0
 const CHASE_SPEED := 100.0
@@ -23,7 +23,8 @@ var patrol_index := 0
 var _start := Vector2.ZERO
 var _leg_time := 0.0
 var _leg := 0
-
+var stun_left := 0.0
+var grabbed_player := false
 
 func _ready() -> void:
 	_start = position
@@ -43,14 +44,21 @@ func reset() -> void:
 	_leg_time = 0.0
 	_leg = 0
 	last_dir = Vector2.DOWN
+	stun_left = 0.0
+	grabbed_player = false
 
+func stun(duration: float = 5.0) -> void:
+	state = State.STUNNED
+	stun_left = duration
+	grabbed_player = false
+	velocity = Vector2.ZERO
 
 ## Line of sight: one ray from Santa to the player.
 func can_see_player() -> bool:
 	var player: CharacterBody2D = floor_scene.player
 	if floor_scene.hidden_in != null or floor_scene.is_player_safe():
 		return false
-	if position.distance_to(player.position) > SIGHT_RANGE:
+	if global_position.distance_to(player.global_position) > SIGHT_RANGE:
 		return false
 	var query := PhysicsRayQueryParameters2D.create(
 		global_position, player.global_position, SIGHT_MASK)
@@ -71,7 +79,7 @@ func _start_check(chance: float) -> bool:
 	var nearest: Marker2D = null
 	var nearest_distance := 170.0
 	for spot: Marker2D in floor_scene.get_node("HideSpots").get_children():
-		var distance := position.distance_to(spot.position)
+		var distance := global_position.distance_to(spot.global_position)
 		if distance < nearest_distance:
 			nearest = spot
 			nearest_distance = distance
@@ -106,7 +114,8 @@ func _target(delta: float) -> Vector2:
 	if state == State.CHECK:
 		if global_position.distance_to(check_spot.global_position) < 14.0:
 			if floor_scene.hidden_in == check_spot:
-				floor_scene.caught()
+				floor_scene.start_qte(self)
+				return global_position
 
 			state = State.PATROL
 		else:
@@ -130,6 +139,21 @@ func _target(delta: float) -> Vector2:
 func _physics_process(delta: float) -> void:
 	if floor_scene == null:
 		return
+	
+	if floor_scene.qte_active:
+		velocity = Vector2.ZERO
+		_animate(delta)
+		return
+
+	if state == State.STUNNED:
+		stun_left -= delta
+		velocity = Vector2.ZERO
+		_animate(delta)
+
+		if stun_left <= 0.0:
+			state = State.PATROL
+
+		return
 
 	if NavigationServer2D.map_get_iteration_id(
 		_agent.get_navigation_map()
@@ -137,6 +161,10 @@ func _physics_process(delta: float) -> void:
 		return
 
 	_agent.target_position = _target(delta)
+	if floor_scene.qte_active:
+		velocity = Vector2.ZERO
+		_animate(delta)
+		return
 
 	var speed := CHASE_SPEED if state == State.CHASE else PATROL_SPEED
 
@@ -151,9 +179,9 @@ func _physics_process(delta: float) -> void:
 	_animate(delta)
 
 	if can_see_player() and global_position.distance_to(
-		floor_scene.player.global_position
+	floor_scene.player.global_position
 	) < CATCH_RANGE:
-		floor_scene.caught()
+		floor_scene.start_qte(self)
 
 
 ## Unreachable or snagged patrol point: skip it after LEG_TIMEOUT seconds.
@@ -162,9 +190,14 @@ func _recover(delta: float) -> void:
 		_leg = patrol_index
 		_leg_time = 0.0
 		return
+
 	_leg_time += delta
-	if _leg_time > LEG_TIMEOUT:
-		patrol_index = (patrol_index + 1) % floor_scene.get_node("Patrol").get_child_count()
+
+	var point_count := floor_scene.get_node("Patrol").get_child_count()
+
+	if _leg_time > LEG_TIMEOUT and point_count > 0:
+		patrol_index = (patrol_index + 1) % point_count
+		_leg_time = 0.0
 
 
 var last_dir := Vector2.DOWN

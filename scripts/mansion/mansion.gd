@@ -17,6 +17,12 @@ const SANTA_SPAWNS := [
 var santas: Array[CharacterBody2D] = []
 var hidden_in: Marker2D = null
 
+const QTE_SCENE := preload("res://scenes/qte.tscn")
+
+var qte_active := false
+var grabbing_santa: CharacterBody2D
+var qte: CanvasLayer
+
 func _ready() -> void:
 	RenderingServer.set_default_clear_color(Color(0.02, 0.015, 0.02))
 	var spawn: Vector2 = $Spawn.position
@@ -46,6 +52,41 @@ func _ready() -> void:
 
 		$World.add_child(santa)
 		santas.append(santa)
+	qte = QTE_SCENE.instantiate()
+	add_child(qte)
+	qte.completed.connect(_on_qte_completed)
+	
+func start_qte(santa: CharacterBody2D) -> void:
+	if qte_active:
+		return
+
+	qte_active = true
+	grabbing_santa = santa
+
+	player.velocity = Vector2.ZERO
+	player.process_mode = Node.PROCESS_MODE_DISABLED
+
+	qte.start()
+
+
+func _on_qte_completed(success: bool) -> void:
+	qte_active = false
+
+	# Restore the player unless still hidden.
+	if hidden_in == null:
+		player.process_mode = Node.PROCESS_MODE_INHERIT
+
+	if success:
+		if hidden_in != null:
+			hidden_in = null
+			player.visible = true
+			player.process_mode = Node.PROCESS_MODE_INHERIT
+
+		grabbing_santa.stun(5.0)
+	else:
+		caught()
+
+	grabbing_santa = null
 	
 func is_player_safe() -> bool:
 	return false
@@ -95,6 +136,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		$UI/Prompt.text = _prompt
 		if $UI/Prompt.get_meta("area") == &"Stairs":
 			stairs_used.emit()
+	if qte_active:
+		return
 
 func _process(delta: float) -> void:
 	_time += delta

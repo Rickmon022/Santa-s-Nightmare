@@ -945,6 +945,7 @@ offset = Vector2(0, -15.5)
 position = Vector2(384, 480)
 
 [node name="Sprite" type="Sprite2D" parent="WallDecor/window5" unique_id=561994379]
+position = Vector2(108, 2)
 texture = SubResource("AtlasTexture_vwv6o")
 offset = Vector2(0, -15.5)
 
@@ -952,6 +953,7 @@ offset = Vector2(0, -15.5)
 position = Vector2(656, 480)
 
 [node name="Sprite" type="Sprite2D" parent="WallDecor/window6" unique_id=108735960]
+position = Vector2(-117, 2)
 texture = SubResource("AtlasTexture_dvmjq")
 offset = Vector2(0, -15.5)
 
@@ -1001,6 +1003,7 @@ offset = Vector2(0, -14.5)
 position = Vector2(416, 480)
 
 [node name="Sprite" type="Sprite2D" parent="WallDecor/portrait_b2" unique_id=2113277232]
+position = Vector2(25, -123)
 texture = SubResource("AtlasTexture_numk8")
 offset = Vector2(0, -16)
 
@@ -1008,6 +1011,7 @@ offset = Vector2(0, -16)
 position = Vector2(624, 480)
 
 [node name="Sprite" type="Sprite2D" parent="WallDecor/portrait_a2" unique_id=1174135404]
+position = Vector2(-52, -123)
 texture = SubResource("AtlasTexture_02vey")
 offset = Vector2(0, -16)
 
@@ -1057,6 +1061,14 @@ offset = Vector2(0, -10)
 position = Vector2(168, 560)
 
 [node name="Sprite" type="Sprite2D" parent="WallDecor/wreath3" unique_id=1942180863]
+texture = SubResource("AtlasTexture_irlb8")
+offset = Vector2(0, -10)
+
+[node name="Sprite" type="Sprite2D" parent="WallDecor/wreath3/Sprite" unique_id=694072551]
+texture = SubResource("AtlasTexture_irlb8")
+offset = Vector2(0, -10)
+
+[node name="Sprite" type="Sprite2D" parent="WallDecor/wreath3/Sprite/Sprite" unique_id=534071840]
 texture = SubResource("AtlasTexture_irlb8")
 offset = Vector2(0, -10)
 
@@ -1130,6 +1142,7 @@ position = Vector2(0, -5)
 shape = SubResource("RectangleShape2D_1jrm5")
 
 [node name="Sprite" type="Sprite2D" parent="World/clock" unique_id=1060225524]
+position = Vector2(3, 4)
 texture = SubResource("AtlasTexture_gefub")
 offset = Vector2(0, -28)
 
@@ -1630,6 +1643,7 @@ position = Vector2(0, -6)
 shape = SubResource("RectangleShape2D_axfbn")
 
 [node name="Sprite" type="Sprite2D" parent="World/barrel" unique_id=197707840]
+position = Vector2(2, 2)
 texture = SubResource("AtlasTexture_n6u4d")
 offset = Vector2(0, -14.5)
 
@@ -1910,7 +1924,7 @@ texture_scale = 2.5
 metadata/base = 0.9
 
 [node name="Light4" type="PointLight2D" parent="Lights" unique_id=295960640]
-position = Vector2(520, 624)
+position = Vector2(531, 629)
 color = Color(1, 0.72, 0.42, 1)
 energy = 0.85
 shadow_enabled = true
@@ -1919,7 +1933,7 @@ texture_scale = 3.0
 metadata/base = 0.85
 
 [node name="Light5" type="PointLight2D" parent="Lights" unique_id=1487950373 groups=["flicker"]]
-position = Vector2(384, 544)
+position = Vector2(394, 474)
 color = Color(1, 0.8, 0.5, 1)
 energy = 0.7
 texture = SubResource("GradientTexture2D_sk7sp")
@@ -1927,7 +1941,7 @@ texture_scale = 1.25
 metadata/base = 0.7
 
 [node name="Light6" type="PointLight2D" parent="Lights" unique_id=1868425306 groups=["flicker"]]
-position = Vector2(528, 360)
+position = Vector2(525, 316)
 color = Color(1, 0.72, 0.42, 1)
 energy = 0.45
 texture = SubResource("GradientTexture2D_1tmni")
@@ -1935,7 +1949,7 @@ texture_scale = 1.75
 metadata/base = 0.45
 
 [node name="Light7" type="PointLight2D" parent="Lights" unique_id=224006445]
-position = Vector2(848, 176)
+position = Vector2(904, 163)
 color = Color(0.95, 0.88, 0.7, 1)
 energy = 0.7
 texture = SubResource("GradientTexture2D_minkq")
@@ -1943,7 +1957,7 @@ texture_scale = 2.5
 metadata/base = 0.7
 
 [node name="Light8" type="PointLight2D" parent="Lights" unique_id=1978645456 groups=["flicker"]]
-position = Vector2(840, 432)
+position = Vector2(840, 366)
 color = Color(1, 0.72, 0.42, 1)
 energy = 0.6
 texture = SubResource("GradientTexture2D_1clgj")
@@ -1951,7 +1965,7 @@ texture_scale = 1.5
 metadata/base = 0.6
 
 [node name="Light9" type="PointLight2D" parent="Lights" unique_id=60995120]
-position = Vector2(952, 432)
+position = Vector2(858, 421)
 color = Color(0.5, 0.68, 1, 1)
 energy = 0.8
 texture = SubResource("GradientTexture2D_a0nbd")
@@ -1959,7 +1973,7 @@ texture_scale = 1.5
 metadata/base = 0.8
 
 [node name="Light10" type="PointLight2D" parent="Lights" unique_id=1543130005 groups=["flicker"]]
-position = Vector2(144, 624)
+position = Vector2(174, 692)
 color = Color(0.55, 0.9, 0.65, 1)
 energy = 0.75
 texture = SubResource("GradientTexture2D_ddepo")
@@ -1967,7 +1981,7 @@ texture_scale = 2.0
 metadata/base = 0.75
 
 [node name="Light11" type="PointLight2D" parent="Lights" unique_id=708285391 groups=["flicker"]]
-position = Vector2(872, 640)
+position = Vector2(874, 643)
 color = Color(1, 0.35, 0.3, 1)
 energy = 0.8
 texture = SubResource("GradientTexture2D_e0mcw")
@@ -2007,7 +2021,7 @@ texture_scale = 0.75
 metadata/base = 0.45
 
 [node name="Light16" type="PointLight2D" parent="Lights" unique_id=570643574]
-position = Vector2(384, 496)
+position = Vector2(403, 430)
 color = Color(0.5, 0.68, 1, 1)
 energy = 0.45
 texture = SubResource("GradientTexture2D_jxqmo")
@@ -2015,7 +2029,7 @@ texture_scale = 0.75
 metadata/base = 0.45
 
 [node name="Light17" type="PointLight2D" parent="Lights" unique_id=642106022]
-position = Vector2(656, 496)
+position = Vector2(633, 437)
 color = Color(0.5, 0.68, 1, 1)
 energy = 0.45
 texture = SubResource("GradientTexture2D_ilnu4")
@@ -2048,7 +2062,12 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -60.0
+offset_left = -20.0
+offset_top = -67.0
+offset_right = -20.0
+offset_bottom = -7.0
+grow_horizontal = 2
+grow_vertical = 0
 horizontal_alignment = 1
 
 [node name="Patrol" type="Node2D" parent="." unique_id=376922661]
@@ -2081,3 +2100,34 @@ position = Vector2(55, 164)
 
 [node name="Spot9" type="Marker2D" parent="HideSpots" unique_id=891283560]
 position = Vector2(517, 522)
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1941437532]
+offset = Vector2(0, -28)
+
+[node name="Sprite2" type="Sprite2D" parent="." unique_id=338267987]
+position = Vector2(576, 499)
+texture = SubResource("AtlasTexture_gefub")
+offset = Vector2(0, -28)
+
+[node name="Sprite3" type="Sprite2D" parent="." unique_id=392560562]
+position = Vector2(731, 260)
+scale = Vector2(1.0000012, 1.0344827)
+texture = SubResource("AtlasTexture_pl0cy")
+offset = Vector2(0, -14.5)
+
+[node name="Sprite4" type="Sprite2D" parent="." unique_id=23257800]
+position = Vector2(366, 272)
+texture = SubResource("AtlasTexture_4t8gf")
+offset = Vector2(0, -7)
+
+[node name="Sprite" type="Sprite2D" parent="Sprite4" unique_id=431723307]
+position = Vector2(167.00002, 381.99997)
+scale = Vector2(1.0454547, 0.85714155)
+texture = SubResource("AtlasTexture_4t8gf")
+offset = Vector2(0, -7)
+
+[node name="Sprite5" type="Sprite2D" parent="." unique_id=855261626]
+position = Vector2(977, 363)
+scale = Vector2(1, 1.1999997)
+texture = SubResource("AtlasTexture_irlb8")
+offset = Vector2(0, -10)

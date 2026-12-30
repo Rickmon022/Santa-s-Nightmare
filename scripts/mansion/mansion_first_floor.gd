@@ -31,6 +31,9 @@ const QTE_SCENE := preload("res://scenes/qte.tscn")
 var qte_active := false
 var grabbing_santa: CharacterBody2D
 var qte: CanvasLayer
+const QUEST := preload("res://scripts/game/quest.gd")
+const TOP_FLOOR := "res://scenes/mansion/mansion_top_floor.tscn"
+var quest: Node
 
 func _ready() -> void:
 	RenderingServer.set_default_clear_color(Color(0.02, 0.015, 0.02))
@@ -47,10 +50,12 @@ func _ready() -> void:
 		camera.zoom = Vector2(3, 3)
 		player.add_child(camera)
 		camera.make_current()
+	if name == &"MansionFirstFloor":
+		_add_stairs_up()
 	for area: Area2D in $Interactions.get_children():
 		area.body_entered.connect(func(body): if body == player: _near.append(area))
 		area.body_exited.connect(func(body): if body == player: _near.erase(area))
-	for spawn_pos in SANTA_SPAWNS:
+	for spawn_pos in _santa_spawns():
 		var santa = SANTA_SCENE.instantiate()
 		santa.floor_scene = self
 		santa.position = spawn_pos
@@ -59,9 +64,29 @@ func _ready() -> void:
 	qte = QTE_SCENE.instantiate()
 	add_child(qte)
 	qte.completed.connect(_on_qte_completed)
+	quest = QUEST.new()
+	quest.floor_scene = self
+	add_child(quest)
+
+
+func _santa_spawns() -> Array:
+	return SANTA_SPAWNS
+
+
+## Second staircase on the landing, leading to the top floor.
+func _add_stairs_up() -> void:
+	var offset := Vector2(8 * 16, 0)
+	for node_name in ["stairs_l", "stairs_r"]:
+		var copy: Node2D = $World.get_node(node_name).duplicate()
+		copy.position += offset
+		$World.add_child(copy)
+	var area: Area2D = $Interactions/Stairs.duplicate()
+	area.name = "StairsUp"
+	area.position += offset
+	area.set_meta("text", "You head to the top floor.")
+	$Interactions.add_child(area)
 
 func start_qte(santa: CharacterBody2D) -> void:
-	
 	if qte_active:
 		return
 
@@ -72,7 +97,6 @@ func start_qte(santa: CharacterBody2D) -> void:
 	player.process_mode = Node.PROCESS_MODE_DISABLED
 
 	qte.start()
-	MusicManager.play_qte()
 
 
 func _on_qte_completed(success: bool) -> void:
@@ -91,8 +115,6 @@ func _on_qte_completed(success: bool) -> void:
 		grabbing_santa.stun(5.0)
 	else:
 		caught()
-	
-	MusicManager.play_ambience()
 
 	grabbing_santa = null
 
@@ -148,6 +170,8 @@ func _interact() -> void:
 	if hidden_in != null:
 		_leave_hiding()
 		return
+	if quest.interact():
+		return
 	for spot: Marker2D in $HideSpots.get_children():
 		if player.position.distance_to(spot.position) < 22.0:
 			for santa in santas:
@@ -167,10 +191,18 @@ func _interact() -> void:
 	if not _near.is_empty():
 		say(_near[0].get_meta("text"))
 		if _near[0].name == &"Stairs":
+			remove_meta("stairs_to")
 			stairs_used.emit()
+		elif _near[0].name == &"StairsUp":
+			set_meta("stairs_to", TOP_FLOOR)
+			stairs_used.emit()
+	else:
+		quest.search_empty()
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if qte_active:
+		return
 	if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_E:
 		_interact()
 	if qte_active:
@@ -187,7 +219,6 @@ func _physics_process(delta: float) -> void:
 
 
 func _process(delta: float) -> void:
-	_update_music()
 	_time += delta
 	_message_left -= delta
 	if _message_left <= 0.0:
@@ -197,18 +228,3 @@ func _process(delta: float) -> void:
 		if light.is_in_group("flicker"):
 			light.energy = float(light.get_meta("base")) \
 				+ sin(_time * 11.0 + light.position.x) * 0.1 + sin(_time * 23.0) * 0.07
-
-
-func _update_music() -> void:
-	if qte_active:
-		MusicManager.play_qte()
-		return
-
-	for santa in santas:
-		if santa.is_chasing():
-			MusicManager.play_chase()
-			return
-
-	MusicManager.play_ambience()
-	
-	

@@ -22,6 +22,8 @@ const QTE_SCENE := preload("res://scenes/qte.tscn")
 var qte_active := false
 var grabbing_santa: CharacterBody2D
 var qte: CanvasLayer
+const QUEST := preload("res://scripts/game/quest.gd")
+var quest: Node
 
 func _ready() -> void:
 	RenderingServer.set_default_clear_color(Color(0.02, 0.015, 0.02))
@@ -55,9 +57,15 @@ func _ready() -> void:
 	qte = QTE_SCENE.instantiate()
 	add_child(qte)
 	qte.completed.connect(_on_qte_completed)
+	quest = QUEST.new()
+	quest.floor_scene = self
+	add_child(quest)
+
+func say(text: String) -> void:
+	$UI/Prompt.text = text
+	_message_left = 3.0
 	
 func start_qte(santa: CharacterBody2D) -> void:
-	
 	if qte_active:
 		return
 
@@ -68,7 +76,6 @@ func start_qte(santa: CharacterBody2D) -> void:
 	player.process_mode = Node.PROCESS_MODE_DISABLED
 
 	qte.start()
-	MusicManager.play_qte()
 
 
 func _on_qte_completed(success: bool) -> void:
@@ -87,8 +94,7 @@ func _on_qte_completed(success: bool) -> void:
 		grabbing_santa.stun(5.0)
 	else:
 		caught()
-	
-	MusicManager.play_ambience()
+
 	grabbing_santa = null
 	
 func is_player_safe() -> bool:
@@ -135,15 +141,21 @@ func _on_exit(body: Node2D) -> void:
 		_prompt = ""
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_E and _prompt != "":
-		$UI/Prompt.text = _prompt
-		if $UI/Prompt.get_meta("area") == &"Stairs":
-			stairs_used.emit()
 	if qte_active:
 		return
+	if not (event is InputEventKey and event.pressed and not event.echo
+			and event.physical_keycode == KEY_E):
+		return
+	if quest.interact():
+		return
+	if _prompt == "":
+		quest.search_empty()
+		return
+	$UI/Prompt.text = _prompt
+	if $UI/Prompt.get_meta("area") == &"Stairs":
+		stairs_used.emit()
 
 func _process(delta: float) -> void:
-	_update_music()
 	_time += delta
 
 	if _message_left > 0.0:
@@ -156,15 +168,3 @@ func _process(delta: float) -> void:
 		l.energy = float(l.get_meta("base")) \
 			+ sin(_time * 11.0 + l.position.x) * 0.06 \
 			+ sin(_time * 23.0) * 0.04
-
-func _update_music() -> void:
-	if qte_active:
-		MusicManager.play_qte()
-		return
-
-	for santa in santas:
-		if santa.is_chasing():
-			MusicManager.play_chase()
-			return
-
-	MusicManager.play_ambience()

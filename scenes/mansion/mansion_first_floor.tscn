@@ -1913,7 +1913,7 @@ texture = SubResource("AtlasTexture_frmnr")
 offset = Vector2(0, -33.5)
 
 [node name="stairs_r" type="Node2D" parent="World" unique_id=1760303465]
-position = Vector2(838.4, 1168)
+position = Vector2(886.4, 1168)
 
 [node name="Sprite" type="Sprite2D" parent="World/stairs_r" unique_id=1956239600]
 texture = SubResource("AtlasTexture_tqhmw")

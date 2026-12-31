@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://ccmx7yrcef7h1"]
+
+[ext_resource type="Script" uid="uid://diihkragtwdm0" path="res://scripts/health_ui.gd" id="1_qckcs"]
+
+[node name="HealthUI" type="CanvasLayer" unique_id=911713724]
+script = ExtResource("1_qckcs")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=101159586]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -152.0
+offset_right = -48.0
+offset_bottom = 40.0
+grow_horizontal = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(20, 20)
+
+[node name="Heart1" type="TextureRect" parent="HBoxContainer" unique_id=382993541]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 4
+
+[node name="Heart2" type="TextureRect" parent="HBoxContainer" unique_id=1249959513]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 4
+
+[node name="Heart3" type="TextureRect" parent="HBoxContainer" unique_id=1033450762]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 4

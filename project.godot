@@ -19,6 +19,10 @@ config/icon="res://icon.svg"
 
 FloorLink="*res://scripts/mansion/floor_link.gd"
 MusicManager="*uid://uc8ts7dtwi6d"
+HealthManager="*uid://d1wwrcfjff8xa"
+HealthUi="*uid://ccmx7yrcef7h1"
+PauseMenu="*uid://drp8io7iipgji"
+GameOver="*uid://bu0skk32oaosy"
 
 [display]
 

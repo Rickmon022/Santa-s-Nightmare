@@ -71,3 +71,11 @@ func _restart() -> void:
 	found.clear()
 	get_tree().paused = false
 	get_tree().reload_current_scene()
+
+func clear_cache() -> void:
+	for floor in _cache.values():
+		if is_instance_valid(floor):
+			if not floor.is_inside_tree():
+				floor.queue_free()
+
+	_cache.clear()

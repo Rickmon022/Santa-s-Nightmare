@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://bu0skk32oaosy"]
+
+[ext_resource type="Script" uid="uid://d10n1cgu46ulc" path="res://scripts/game_over.gd" id="1_xeevv"]
+
+[node name="GameOver" type="CanvasLayer" unique_id=1193740082]
+process_mode = 3
+layer = 20
+script = ExtResource("1_xeevv")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1696994816]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0627451, 0.043137256, 0.047058824, 0.9490196)
+
+[node name="CenterContainer" type="CenterContainer" parent="ColorRect" unique_id=198025862]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect/CenterContainer" unique_id=1776442282]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="ColorRect/CenterContainer/VBoxContainer" unique_id=374384551]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 48
+text = "GAME OVER"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="ColorRect/CenterContainer/VBoxContainer" unique_id=1389191473]
+layout_mode = 2
+text = "You couldn't escape Santa."
+horizontal_alignment = 1
+
+[node name="Retry" type="Button" parent="ColorRect/CenterContainer/VBoxContainer" unique_id=376394829]
+custom_minimum_size = Vector2(220, 45)
+layout_mode = 2
+text = "TRY AGAIN"
+
+[node name="Quit" type="Button" parent="ColorRect/CenterContainer/VBoxContainer" unique_id=456026328]
+custom_minimum_size = Vector2(220, 45)
+layout_mode = 2
+text = "QUIT GAME"

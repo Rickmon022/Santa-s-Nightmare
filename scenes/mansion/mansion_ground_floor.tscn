@@ -2120,12 +2120,6 @@ position = Vector2(366, 272)
 texture = SubResource("AtlasTexture_4t8gf")
 offset = Vector2(0, -7)
 
-[node name="Sprite" type="Sprite2D" parent="Sprite4" unique_id=431723307]
-position = Vector2(167.00002, 381.99997)
-scale = Vector2(1.0454547, 0.85714155)
-texture = SubResource("AtlasTexture_4t8gf")
-offset = Vector2(0, -7)
-
 [node name="Sprite5" type="Sprite2D" parent="." unique_id=855261626]
 position = Vector2(977, 363)
 scale = Vector2(1, 1.1999997)

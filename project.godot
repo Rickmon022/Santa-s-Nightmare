@@ -23,6 +23,8 @@ HealthManager="*uid://d1wwrcfjff8xa"
 HealthUi="*uid://ccmx7yrcef7h1"
 PauseMenu="*uid://drp8io7iipgji"
 GameOver="*uid://bu0skk32oaosy"
+InventoryUi="*uid://bybqm0mye6bri"
+InventoryManager="*uid://3lkqufgtbeq5"
 
 [display]
 

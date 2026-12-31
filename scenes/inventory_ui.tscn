@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://bybqm0mye6bri"]
+
+[ext_resource type="Script" uid="uid://cuh0iuc4ps5at" path="res://scripts/inventory_ui.gd" id="1_tahbm"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tahbm"]
+bg_color = Color(0.09019608, 0.09019608, 0.09019608, 0.8)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.4, 0.4, 0.4, 1)
+
+[node name="InventoryUI" type="CanvasLayer" unique_id=1974736988]
+script = ExtResource("1_tahbm")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=575209355]
+propagate_maximum_size = false
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -104.0
+offset_top = -84.0
+offset_right = 140.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Slot1" type="Panel" parent="HBoxContainer" unique_id=879367707]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_tahbm")
+
+[node name="ItemIcon" type="TextureRect" parent="HBoxContainer/Slot1" unique_id=1868019037]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Number" type="Label" parent="HBoxContainer/Slot1" unique_id=1680410480]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "1"
+
+[node name="Slot2" type="Panel" parent="HBoxContainer" unique_id=318548138]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_tahbm")
+
+[node name="ItemIcon" type="TextureRect" parent="HBoxContainer/Slot2" unique_id=125210734]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Number" type="Label" parent="HBoxContainer/Slot2" unique_id=1132462499]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "2"
+
+[node name="Slot3" type="Panel" parent="HBoxContainer" unique_id=1150640884]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_tahbm")
+
+[node name="ItemIcon" type="TextureRect" parent="HBoxContainer/Slot3" unique_id=1092462526]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Number" type="Label" parent="HBoxContainer/Slot3" unique_id=791491574]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "3"

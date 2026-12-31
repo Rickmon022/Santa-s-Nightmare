@@ -122,7 +122,7 @@ func _on_qte_completed(success: bool) -> void:
 		grabbing_santa.stun(5.0)
 	else:
 		caught()
-
+	MusicManager.play_ambience()
 	grabbing_santa = null
 
 func _fallback_player() -> CharacterBody2D:
@@ -161,7 +161,7 @@ func caught() -> void:
 
 	for santa in santas:
 		santa.reset()
-
+	MusicManager.play_ambience()
 	say("He found you.")
 
 

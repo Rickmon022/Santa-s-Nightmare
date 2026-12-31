@@ -96,12 +96,6 @@ func start_qte(santa: CharacterBody2D) -> void:
 	player.velocity = Vector2.ZERO
 	player.process_mode = Node.PROCESS_MODE_DISABLED
 
-	# Remove one heart.
-	HealthManager.take_damage(1)
-
-	if HealthManager.health <= 0:
-		return
-
 	qte.start()
 	MusicManager.play_qte()
 
@@ -109,17 +103,21 @@ func start_qte(santa: CharacterBody2D) -> void:
 func _on_qte_completed(success: bool) -> void:
 	qte_active = false
 
-	# Restore the player unless still hidden.
-	if hidden_in == null:
-		player.process_mode = Node.PROCESS_MODE_INHERIT
+	if success:
+		HealthManager.take_damage(1)
+	else:
+		HealthManager.take_damage(2)
+
+	# Stop if the player has died.
+	if HealthManager.health <= 0:
+		grabbing_santa = null
+		return
+
+	player.process_mode = Node.PROCESS_MODE_INHERIT
 
 	if success:
-		if hidden_in != null:
-			hidden_in = null
-			player.visible = true
-			player.process_mode = Node.PROCESS_MODE_INHERIT
-
-		grabbing_santa.stun(5.0)
+		if is_instance_valid(grabbing_santa):
+			grabbing_santa.stun(5.0)
 	else:
 		caught()
 	MusicManager.play_ambience()

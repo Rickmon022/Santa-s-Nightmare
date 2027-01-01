@@ -8,6 +8,9 @@
 [ext_resource type="Texture2D" uid="uid://bfeuvounv4ryg" path="res://assets/mansion_gf/xmas.png" id="6_pfigo"]
 [ext_resource type="Texture2D" uid="uid://chf7nex11widb" path="res://assets/mansion_gf/doors.png" id="7_2d8om"]
 [ext_resource type="Texture2D" uid="uid://smqu1x2amcr8" path="res://assets/mansion_ff/bath.png" id="8_f0c34"]
+[ext_resource type="PackedScene" uid="uid://bx5n42sa8mpqk" path="res://scenes/pickup_item.tscn" id="9_lqhgp"]
+[ext_resource type="Texture2D" uid="uid://cjqr8hxyd5hi3" path="res://assets/items/radar.png" id="10_0wq30"]
+[ext_resource type="Texture2D" uid="uid://bnpio66nla6eq" path="res://assets/items/medkit.png" id="11_pfigo"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tiw0g"]
 texture = ExtResource("2_6ttnb")
@@ -3243,6 +3246,16 @@ shape = SubResource("RectangleShape2D_oiqmv")
 scale = Vector2(0.5, 1)
 texture = SubResource("AtlasTexture_sinor")
 offset = Vector2(0, -20)
+
+[node name="Radar" parent="World" unique_id=460077727 instance=ExtResource("9_lqhgp")]
+position = Vector2(1084, 1290)
+item_type = "Radar"
+item_icon = ExtResource("10_0wq30")
+
+[node name="Medkit" parent="World" unique_id=1167182567 instance=ExtResource("9_lqhgp")]
+position = Vector2(744, 1296)
+item_type = "Medkit"
+item_icon = ExtResource("11_pfigo")
 
 [node name="HideSpots" type="Node2D" parent="." unique_id=1753075263]
 

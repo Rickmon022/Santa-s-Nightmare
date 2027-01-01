@@ -150,15 +150,24 @@ func _on_exit(body: Node2D) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if qte_active:
 		return
-	if not (event is InputEventKey and event.pressed and not event.echo
-			and event.physical_keycode == KEY_E):
+
+	if not (event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_E):
 		return
+
+	# Pick up nearby items
+	if try_pickup_item():
+		return
+
+	# Quest interaction
 	if quest.interact():
 		return
+
 	if _prompt == "":
 		quest.search_empty()
 		return
+
 	$UI/Prompt.text = _prompt
+
 	if $UI/Prompt.get_meta("area") == &"Stairs":
 		stairs_used.emit()
 
@@ -175,3 +184,29 @@ func _process(delta: float) -> void:
 		l.energy = float(l.get_meta("base")) \
 			+ sin(_time * 11.0 + l.position.x) * 0.06 \
 			+ sin(_time * 23.0) * 0.04
+
+func try_pickup_item() -> bool:
+	var nearest_item: Area2D = null
+	var nearest_distance := 30.0
+
+	for item in get_tree().get_nodes_in_group("pickup_items"):
+		if item.collected:
+			continue
+
+		var distance = player.global_position.distance_to(
+			item.global_position
+		)
+
+		if distance < nearest_distance:
+			nearest_distance = distance
+			nearest_item = item
+
+	if nearest_item == null:
+		return false
+
+	if nearest_item.pickup():
+		$UI/Prompt.text = "Item collected!"
+	else:
+		$UI/Prompt.text = "Inventory full!"
+
+	return true

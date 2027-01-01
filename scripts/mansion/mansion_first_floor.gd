@@ -210,6 +210,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_E:
 		_interact()
+		if try_pickup_item():
+			return
 	if qte_active:
 		return
 
@@ -233,3 +235,30 @@ func _process(delta: float) -> void:
 		if light.is_in_group("flicker"):
 			light.energy = float(light.get_meta("base")) \
 				+ sin(_time * 11.0 + light.position.x) * 0.1 + sin(_time * 23.0) * 0.07
+
+
+func try_pickup_item() -> bool:
+	var nearest_item: Area2D = null
+	var nearest_distance := 30.0
+
+	for item in get_tree().get_nodes_in_group("pickup_items"):
+		if item.collected:
+			continue
+
+		var distance = player.global_position.distance_to(
+			item.global_position
+		)
+
+		if distance < nearest_distance:
+			nearest_distance = distance
+			nearest_item = item
+
+	if nearest_item == null:
+		return false
+
+	if nearest_item.pickup():
+		$UI/Prompt.text = "Item collected!"
+	else:
+		$UI/Prompt.text = "Inventory full!"
+
+	return true

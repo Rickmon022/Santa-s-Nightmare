@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bx5n42sa8mpqk"]
+
+[ext_resource type="Script" uid="uid://dye5y1liyck6t" path="res://scripts/pickup_item.gd" id="1_ift3w"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ift3w"]
+radius = 20.0
+
+[node name="PickupItem" type="Area2D" unique_id=460077727]
+collision_layer = 0
+script = ExtResource("1_ift3w")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=17140844]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=978989515]
+shape = SubResource("CircleShape2D_ift3w")

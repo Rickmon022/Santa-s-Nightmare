@@ -7,6 +7,10 @@
 [ext_resource type="Texture2D" uid="uid://chf7nex11widb" path="res://assets/mansion_gf/doors.png" id="5_q10tu"]
 [ext_resource type="Texture2D" uid="uid://biyyobn1qwgbm" path="res://assets/mansion_gf/kitchen.png" id="6_npm1j"]
 [ext_resource type="Texture2D" uid="uid://chicu15rhc1jd" path="res://assets/mansion_gf/props.png" id="7_ya86w"]
+[ext_resource type="PackedScene" uid="uid://bx5n42sa8mpqk" path="res://scenes/pickup_item.tscn" id="8_g58q6"]
+[ext_resource type="Texture2D" uid="uid://bf26yvwjij0em" path="res://assets/items/potion.png" id="9_520am"]
+[ext_resource type="Texture2D" uid="uid://bih2s3qwtppye" path="res://assets/items/key.png" id="10_teymv"]
+[ext_resource type="Texture2D" uid="uid://dcgm6ggjt381m" path="res://assets/items/pebble.png" id="11_q10tu"]
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_hc0q3"]
 polygon = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
@@ -1858,6 +1862,30 @@ shape = SubResource("RectangleShape2D_al6mp")
 [node name="Sprite" type="Sprite2D" parent="World/chair4" unique_id=1629121437]
 texture = SubResource("AtlasTexture_ychn1")
 offset = Vector2(0, -18)
+
+[node name="InvisibilityPotion" parent="World" unique_id=460077727 instance=ExtResource("8_g58q6")]
+position = Vector2(887, 718)
+item_icon = ExtResource("9_520am")
+
+[node name="Key" parent="World" unique_id=1541507254 instance=ExtResource("8_g58q6")]
+position = Vector2(254, 717)
+item_type = "Key"
+item_icon = ExtResource("10_teymv")
+
+[node name="Pebble" parent="World" unique_id=1539238128 instance=ExtResource("8_g58q6")]
+position = Vector2(274, 461)
+item_type = "Pebble"
+item_icon = ExtResource("11_q10tu")
+
+[node name="Pebble3" parent="World" unique_id=583638544 instance=ExtResource("8_g58q6")]
+position = Vector2(885, 619)
+item_type = "Pebble"
+item_icon = ExtResource("11_q10tu")
+
+[node name="Pebble2" parent="World" unique_id=1922505983 instance=ExtResource("8_g58q6")]
+position = Vector2(789, 279)
+item_type = "Pebble"
+item_icon = ExtResource("11_q10tu")
 
 [node name="Spawn" type="Marker2D" parent="." unique_id=528515205]
 position = Vector2(520, 704)

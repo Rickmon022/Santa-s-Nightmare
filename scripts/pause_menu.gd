@@ -53,7 +53,7 @@ func _resume() -> void:
 func _restart() -> void:
 	FloorLink.clear_cache()
 	HealthManager.reset_health()
-
+	ItemManager.reset_effects()
 	_resume()
 
 	get_tree().change_scene_to_file(

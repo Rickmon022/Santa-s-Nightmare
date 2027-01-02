@@ -66,6 +66,8 @@ func say(text: String) -> void:
 	_message_left = 3.0
 	
 func start_qte(santa: CharacterBody2D) -> void:
+	if qte_active or HealthManager.health <= 0 or ItemManager.is_invisible():
+		return
 	if qte_active or HealthManager.health <= 0:
 		return
 
@@ -151,14 +153,27 @@ func _unhandled_input(event: InputEvent) -> void:
 	if qte_active:
 		return
 
-	if not (event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_E):
+	if not (event is InputEventKey and event.pressed and not event.echo):
 		return
 
-	# Pick up nearby items
+	# Use selected item
+	if event.physical_keycode == KEY_F:
+		var item = InventoryManager.get_selected_item()
+
+		if item != null and item["name"] == "Pebble":
+			ItemManager.throw_pebble(player)
+		else:
+			ItemManager.use_selected_item()
+
+		get_viewport().set_input_as_handled()
+		return
+
+	if event.physical_keycode != KEY_E:
+		return
+
 	if try_pickup_item():
 		return
 
-	# Quest interaction
 	if quest.interact():
 		return
 

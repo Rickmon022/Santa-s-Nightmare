@@ -35,7 +35,7 @@ func _retry() -> void:
 	)
 
 	MusicManager.play_ambience()
-
+	ItemManager.reset_effects()
 
 func _quit() -> void:
 	get_tree().quit()

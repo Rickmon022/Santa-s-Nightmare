@@ -19,9 +19,10 @@ func pickup() -> bool:
 		return false
 
 	var item := {
-		"name": item_type,
-		"icon": item_icon,
-		"key_id": key_id
+	"name": item_type,
+	"icon": item_icon,
+	"key_id": key_id,
+	"uses": 3 if item_type == "Radar" else 1
 	}
 
 	if InventoryManager.add_item(item):

@@ -46,3 +46,29 @@ func update_ui() -> void:
 			style.border_color = Color("#666666")
 
 		slots[i].add_theme_stylebox_override("panel", style)
+		
+		var uses_label = slots[i].get_node("Uses")
+
+		if item != null and item["name"] == "Radar":
+			uses_label.text = str(item.get("uses", 3))
+			uses_label.show()
+		else:
+			uses_label.hide()
+
+
+func _process(_delta: float) -> void:
+	var effects: Array[String] = []
+
+	if ItemManager.is_invisible():
+		effects.append(
+			"Invisible: %.1fs" % ItemManager.invisibility_left
+		)
+
+	if ItemManager.is_radar_active():
+		effects.append(
+			"Radar: %.1fs" % ItemManager.radar_left
+		)
+
+	$EffectLabel.text = "\n".join(effects)
+	$EffectLabel.visible = not effects.is_empty()
+		

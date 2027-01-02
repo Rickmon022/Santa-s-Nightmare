@@ -25,6 +25,8 @@ PauseMenu="*uid://drp8io7iipgji"
 GameOver="*uid://bu0skk32oaosy"
 InventoryUi="*uid://bybqm0mye6bri"
 InventoryManager="*uid://3lkqufgtbeq5"
+ItemManager="*uid://cqqgg67kbq8d4"
+RadarUi="*uid://b4d30tnru70c"
 
 [display]
 

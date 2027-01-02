@@ -12,6 +12,7 @@ var is_sprinting: bool = false
 func _physics_process(_delta: float) -> void:
 	process_movements()
 	move_and_slide()
+	_update_invisibility()
 
 
 func process_movements() -> void:
@@ -48,3 +49,9 @@ func play_animation(prefix: String, dir: Vector2) -> void:
 	elif dir.y > 0:
 		animated_sprite_2d.flip_h = false
 		animated_sprite_2d.play(prefix + "_down")
+
+
+func _update_invisibility() -> void:
+	var target_alpha := 0.35 if ItemManager.is_invisible() else 1.0
+
+	$AnimatedSprite2D.modulate.a = target_alpha

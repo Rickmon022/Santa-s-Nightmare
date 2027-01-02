@@ -87,6 +87,8 @@ func _add_stairs_up() -> void:
 	$Interactions.add_child(area)
 
 func start_qte(santa: CharacterBody2D) -> void:
+	if qte_active or HealthManager.health <= 0 or ItemManager.is_invisible():
+		return
 	if qte_active or HealthManager.health <= 0:
 		return
 
@@ -208,12 +210,28 @@ func _interact() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if qte_active:
 		return
-	if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_E:
-		_interact()
+
+	if not (event is InputEventKey and event.pressed and not event.echo):
+		return
+
+	# Use selected item
+	if event.physical_keycode == KEY_F:
+		var item = InventoryManager.get_selected_item()
+
+		if item != null and item["name"] == "Pebble":
+			ItemManager.throw_pebble(player)
+		else:
+			ItemManager.use_selected_item()
+
+		get_viewport().set_input_as_handled()
+		return
+
+	# Pick up items or interact
+	if event.physical_keycode == KEY_E:
 		if try_pickup_item():
 			return
-	if qte_active:
-		return
+
+		_interact()
 
 
 ## Drives the player's speed property; works with any player that exposes "speed".
